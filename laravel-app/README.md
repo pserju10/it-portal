@@ -22,6 +22,7 @@
    ```bash
    composer install
    php artisan key:generate
+   php artisan storage:link
    php artisan migrate --seed
    npm install
    npm run build
@@ -33,6 +34,13 @@ Authentication routes and Blade views are provided by Laravel Breeze. The
 seeders add the 10 courses, five fictional staff members, and the Assignment 2
 admin account. The Laravel database is intentionally separate from the legacy
 portal database.
+
+The seeded admin account is the only account granted staff access by default.
+New Breeze registrations cannot access `/admin`; staff authorization is
+controlled by the `is_staff` flag. The admin area provides course management,
+staff photo uploads/deletion, and a newest-first contact message inbox.
+Uploaded staff photos use Laravel's public disk and require the storage link
+created above.
 
 ## Portal pages
 

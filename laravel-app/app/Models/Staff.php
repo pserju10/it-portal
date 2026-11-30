@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Staff extends Model
 {
@@ -17,4 +18,11 @@ class Staff extends Model
         'email',
         'photo',
     ];
+
+    public function getPhotoUrlAttribute(): string
+    {
+        return str_starts_with($this->photo, 'staff/')
+            ? Storage::disk('public')->url($this->photo)
+            : asset($this->photo);
+    }
 }

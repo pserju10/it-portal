@@ -10,6 +10,9 @@
 
         <div class="header-actions">
             @auth
+                @if (auth()->user()->is_staff)
+                    <a class="header-action" href="{{ route('admin.dashboard') }}">Admin</a>
+                @endif
                 <a class="header-action" href="{{ route('dashboard') }}">Dashboard</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf

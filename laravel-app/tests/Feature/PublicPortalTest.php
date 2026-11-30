@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Staff;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PublicPortalTest extends TestCase
@@ -14,7 +15,7 @@ class PublicPortalTest extends TestCase
 
     public function test_portal_pages_and_auth_pages_share_the_email_action(): void
     {
-        $this->seed();
+        $this->seedPortalData();
 
         foreach ([
             '/',
@@ -69,7 +70,7 @@ class PublicPortalTest extends TestCase
 
     public function test_course_pages_use_model_binding_and_show_course_details(): void
     {
-        $this->seed();
+        $this->seedPortalData();
         $course = Course::query()->where('code', 'ITT101')->firstOrFail();
 
         $this->get(route('courses.index'))
@@ -88,15 +89,15 @@ class PublicPortalTest extends TestCase
 
     public function test_staff_profiles_show_their_photo_and_direct_contact_links(): void
     {
-        $this->seed();
+        $this->seedPortalData();
         $person = Staff::query()->where('email', 'taylor.morgan@example.test')->firstOrFail();
 
-        $this->assertFileExists(public_path($person->photo));
+        $this->assertTrue(Storage::disk('public')->exists($person->photo));
 
         $this->get(route('staff.index'))
             ->assertOk()
             ->assertSee('Portrait of Taylor Morgan')
-            ->assertSee('images/staff/taylor-morgan.svg')
+            ->assertSee('storage/staff/seeded/taylor-morgan.svg')
             ->assertSee('tel:2025550101')
             ->assertSee('mailto:taylor.morgan@example.test');
     }
@@ -110,5 +111,11 @@ class PublicPortalTest extends TestCase
             ->assertSee('platform.twitter.com/widgets.js')
             ->assertSee('instagram.com/uccjamaica')
             ->assertSee('Instagram provides official embeds for individual public posts and reels');
+    }
+
+    private function seedPortalData(): void
+    {
+        Storage::fake('public');
+        $this->seed();
     }
 }

@@ -21,7 +21,7 @@
                     <article class="person-card">
                         <img
                             class="person-photo"
-                            src="{{ asset($person->photo) }}"
+                            src="{{ $person->photo_url }}"
                             alt="Portrait of {{ $person->name }}"
                             width="160"
                             height="160"

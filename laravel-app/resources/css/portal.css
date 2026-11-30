@@ -1006,6 +1006,227 @@ body.portal-body {
     border-radius: 0.35rem;
 }
 
+.admin-section {
+    min-width: 0;
+}
+
+.admin-nav {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 2rem;
+    padding: 0.35rem;
+    overflow-x: auto;
+    background: #eaf0f4;
+    border-radius: 0.5rem;
+}
+
+.admin-nav a {
+    flex: 0 0 auto;
+    padding: 0.65rem 0.85rem;
+    color: var(--portal-navy);
+    border-radius: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+.admin-nav a[aria-current="page"] {
+    color: var(--portal-white);
+    background: var(--portal-blue);
+}
+
+.admin-page-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.admin-page-heading .page-intro {
+    margin-bottom: 0;
+}
+
+.admin-link-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.admin-link-card,
+.admin-form-card,
+.message-card {
+    padding: 1.25rem;
+    background: var(--portal-white);
+    border: 1px solid var(--portal-line);
+    border-radius: 0.55rem;
+    box-shadow: 0 8px 26px rgb(16 43 70 / 4%);
+}
+
+.admin-link-card {
+    display: flex;
+    min-height: 205px;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.admin-link-card h2 {
+    margin: 0.8rem 0 0;
+    color: var(--portal-navy);
+    font-size: 1.25rem;
+}
+
+.admin-link-card p {
+    margin: 0.5rem 0 1rem;
+    color: var(--portal-muted);
+}
+
+.admin-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--portal-line);
+    border-radius: 0.5rem;
+    background: var(--portal-white);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 0.85rem 0.9rem;
+    border-bottom: 1px solid var(--portal-line);
+    vertical-align: middle;
+}
+
+.admin-table th {
+    color: var(--portal-navy);
+    background: #f3f6f8;
+    font-size: 0.82rem;
+}
+
+.admin-table td {
+    color: var(--portal-ink);
+    font-size: 0.9rem;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.admin-actions form {
+    margin: 0;
+}
+
+.table-action {
+    padding: 0;
+    color: var(--portal-blue);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+.table-action-danger {
+    color: #a32121;
+}
+
+.table-empty {
+    padding: 1.5rem !important;
+    color: var(--portal-muted) !important;
+    text-align: center;
+}
+
+.admin-form-card {
+    max-width: 760px;
+}
+
+.admin-form {
+    display: grid;
+    gap: 1.1rem;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.form-field input[type="file"] {
+    padding: 0.55rem;
+}
+
+.form-field-wide {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.admin-staff-photo {
+    display: block;
+    width: 54px;
+    height: 64px;
+    object-fit: cover;
+    border: 1px solid var(--portal-line);
+    border-radius: 0.3rem;
+}
+
+.admin-subheading {
+    margin: 2.5rem 0 1rem;
+    color: var(--portal-navy);
+    font-size: 1.4rem;
+}
+
+.admin-error {
+    margin-bottom: 1rem;
+}
+
+.message-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.message-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.message-heading h2 {
+    margin: 0.25rem 0 0;
+    color: var(--portal-navy);
+    font-size: 1.2rem;
+}
+
+.message-heading time,
+.message-sender {
+    color: var(--portal-muted);
+    font-size: 0.88rem;
+}
+
+.message-sender {
+    margin: 0.8rem 0;
+}
+
+.message-body {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .portal-footer {
     padding-block: 2rem 5.5rem;
     color: #d2dee7;
@@ -1123,8 +1344,19 @@ body.portal-body {
     .directory-grid,
     .course-grid,
     .social-grid,
-    .social-embed-grid {
+    .social-embed-grid,
+    .admin-link-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .message-heading {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
     }
 
     .person-card {
@@ -1165,6 +1397,12 @@ body.portal-body {
         grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
         align-items: center;
         gap: 3rem;
+    }
+
+    .admin-page-heading {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
     }
 
     .feature-grid {

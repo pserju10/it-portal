@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Message;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class DatabaseSeederTest extends TestCase
@@ -12,6 +13,7 @@ class DatabaseSeederTest extends TestCase
 
     public function test_database_seeder_loads_assignment_data_and_fictitious_staff(): void
     {
+        Storage::fake('public');
         $this->seed();
         $this->seed();
 
@@ -29,6 +31,7 @@ class DatabaseSeederTest extends TestCase
             'name' => 'IT Portal Admin',
             'email' => 'admin@ucc.edu.jm',
         ]);
+        Storage::disk('public')->assertExists('staff/seeded/taylor-morgan.svg');
     }
 
     public function test_message_model_saves_a_contact_message(): void
