@@ -87,6 +87,28 @@ class PublicPortalTest extends TestCase
         $this->get(route('courses.show', 999999))->assertNotFound();
     }
 
+    public function test_courses_api_returns_all_courses_as_json(): void
+    {
+        $this->seedPortalData();
+
+        $this->getJson('/api/courses')
+            ->assertOk()
+            ->assertJsonCount(10)
+            ->assertJsonStructure([[
+                'id',
+                'code',
+                'name',
+                'credits',
+                'prerequisites',
+                'description',
+                'created_at',
+            ]])
+            ->assertJsonFragment([
+                'code' => 'ITT101',
+                'name' => 'Computer Information Systems',
+            ]);
+    }
+
     public function test_staff_profiles_show_their_photo_and_direct_contact_links(): void
     {
         $this->seedPortalData();
