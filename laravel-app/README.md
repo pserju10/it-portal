@@ -22,7 +22,7 @@
    ```bash
    composer install
    php artisan key:generate
-   php artisan migrate
+   php artisan migrate --seed
    npm install
    npm run build
    ```
@@ -30,7 +30,9 @@
 4. Start the development server with `php artisan serve`.
 
 Authentication routes and Blade views are provided by Laravel Breeze. The
-Laravel database is intentionally separate from the legacy portal database.
+seeders add the 10 courses, five fictional staff members, and the Assignment 2
+admin account. The Laravel database is intentionally separate from the legacy
+portal database.
 
 ## About Laravel
 
