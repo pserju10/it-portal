@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Course;
+use App\Models\Staff;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -63,5 +65,50 @@ class PublicPortalTest extends TestCase
             ->post('/contact', array_merge($payload, ['message' => 'Short']))
             ->assertRedirect('/contact')
             ->assertSessionHasErrors('message');
+    }
+
+    public function test_course_pages_use_model_binding_and_show_course_details(): void
+    {
+        $this->seed();
+        $course = Course::query()->where('code', 'ITT101')->firstOrFail();
+
+        $this->get(route('courses.index'))
+            ->assertOk()
+            ->assertSee(route('courses.show', $course));
+
+        $this->get(route('courses.show', $course))
+            ->assertOk()
+            ->assertSee('Computer Information Systems')
+            ->assertSee('3 credits')
+            ->assertSee('Introduction to computer hardware and software.')
+            ->assertSee('None');
+
+        $this->get(route('courses.show', 999999))->assertNotFound();
+    }
+
+    public function test_staff_profiles_show_their_photo_and_direct_contact_links(): void
+    {
+        $this->seed();
+        $person = Staff::query()->where('email', 'taylor.morgan@example.test')->firstOrFail();
+
+        $this->assertFileExists(public_path($person->photo));
+
+        $this->get(route('staff.index'))
+            ->assertOk()
+            ->assertSee('Portrait of Taylor Morgan')
+            ->assertSee('images/staff/taylor-morgan.svg')
+            ->assertSee('tel:2025550101')
+            ->assertSee('mailto:taylor.morgan@example.test');
+    }
+
+    public function test_social_page_embeds_supported_platforms_and_links_instagram_profile(): void
+    {
+        $this->get(route('social'))
+            ->assertOk()
+            ->assertSee('facebook.com/plugins/page.php')
+            ->assertSee('twitter-timeline')
+            ->assertSee('platform.twitter.com/widgets.js')
+            ->assertSee('instagram.com/uccjamaica')
+            ->assertSee('Instagram provides official embeds for individual public posts and reels');
     }
 }

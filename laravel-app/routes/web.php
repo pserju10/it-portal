@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Course;
 use App\Models\Staff;
@@ -20,6 +21,7 @@ Route::get('/courses', function () {
     ]);
 })->name('courses.index');
 
+Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
 Route::view('/admissions', 'pages.admissions')->name('admissions');
 Route::view('/social-media', 'pages.social')->name('social');
 Route::get('/contact', [ContactController::class, 'create'])->name('contact.create');

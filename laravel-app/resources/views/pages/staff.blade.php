@@ -19,14 +19,25 @@
             <div class="directory-grid">
                 @foreach ($staff as $person)
                     <article class="person-card">
-                        <div class="person-avatar" aria-hidden="true">{{ strtoupper(substr($person->name, 0, 1)) }}</div>
+                        <img
+                            class="person-photo"
+                            src="{{ asset($person->photo) }}"
+                            alt="Portrait of {{ $person->name }}"
+                            width="160"
+                            height="160"
+                            loading="lazy"
+                        >
                         <div>
                             <p class="person-role">{{ $person->position }}</p>
                             <h2>{{ $person->name }}</h2>
                         </div>
                         <div class="person-contact">
-                            <a href="mailto:{{ $person->email }}">{{ $person->email }}</a>
-                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $person->phone) }}">{{ $person->phone }}</a>
+                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $person->phone) }}">
+                                <span>Telephone</span>{{ $person->phone }}
+                            </a>
+                            <a href="mailto:{{ $person->email }}">
+                                <span>Email</span>{{ $person->email }}
+                            </a>
                         </div>
                     </article>
                 @endforeach

@@ -36,10 +36,13 @@ portal database.
 
 ## Portal pages
 
-- `/staff` and `/courses` show seeded directory and catalogue data.
+- `/staff` shows portrait images and direct telephone/email links; `/courses`
+  shows the catalogue and route-bound course detail pages.
 - `/admissions` links to UCC's official requirements and application pages.
-- `/social-media` links to UCC's verified social channels.
-- `/contact` saves validated HOD enquiries in the `messages` table.
+- `/social-media` embeds UCC's Facebook and X timelines and links to Instagram
+  (Instagram does not offer a full profile-feed embed).
+- `/contact` validates HOD enquiries with a Form Request and saves them in the
+  `messages` table.
 - The shared responsive layout includes an email FAB on public and
   authentication pages.
 

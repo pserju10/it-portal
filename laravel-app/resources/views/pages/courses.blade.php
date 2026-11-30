@@ -29,6 +29,9 @@
                             <strong>Prerequisite</strong>
                             <span>{{ $course->prerequisites ?: 'None' }}</span>
                         </p>
+                        <a class="course-detail-link" href="{{ route('courses.show', $course) }}">
+                            Course details <span aria-hidden="true">&rarr;</span>
+                        </a>
                     </article>
                 @endforeach
             </div>

@@ -26,7 +26,7 @@
                     <a class="button button-primary" href="https://ucc.edu.jm/programmes/undergraduate/requirements" target="_blank" rel="noopener noreferrer">
                         Review current requirements
                     </a>
-                    <a class="button button-secondary" href="https://ucc.edu.jm/apply/undergraduate" target="_blank" rel="noopener noreferrer">
+                    <a class="button button-secondary" href="https://ucc.edu.jm/apply" target="_blank" rel="noopener noreferrer">
                         Apply to UCC
                     </a>
                 </div>
