@@ -34,6 +34,15 @@ seeders add the 10 courses, five fictional staff members, and the Assignment 2
 admin account. The Laravel database is intentionally separate from the legacy
 portal database.
 
+## Portal pages
+
+- `/staff` and `/courses` show seeded directory and catalogue data.
+- `/admissions` links to UCC's official requirements and application pages.
+- `/social-media` links to UCC's verified social channels.
+- `/contact` saves validated HOD enquiries in the `messages` table.
+- The shared responsive layout includes an email FAB on public and
+  authentication pages.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
