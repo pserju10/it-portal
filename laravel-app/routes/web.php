@@ -43,6 +43,10 @@ Route::prefix('admin')
     });
 
 Route::get('/dashboard', function () {
+    if (auth()->user()->is_staff) {
+        return redirect()->route('admin.dashboard');
+    }
+
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 

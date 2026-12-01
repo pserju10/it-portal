@@ -21,8 +21,15 @@ class Staff extends Model
 
     public function getPhotoUrlAttribute(): string
     {
-        return str_starts_with($this->photo, 'staff/')
-            ? Storage::disk('public')->url($this->photo)
-            : asset($this->photo);
+        if (str_starts_with($this->photo, 'staff/') &&
+            Storage::disk('public')->exists($this->photo)) {
+            return Storage::disk('public')->url($this->photo);
+        }
+
+        if (is_string($this->photo) && $this->photo !== '' && file_exists(public_path($this->photo))) {
+            return asset($this->photo);
+        }
+
+        return asset('images/staff/avery-brooks.svg');
     }
 }

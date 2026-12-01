@@ -26,6 +26,7 @@
                             width="160"
                             height="160"
                             loading="lazy"
+                            onerror="this.onerror=null;this.src='{{ asset('images/staff/avery-brooks.svg') }}';"
                         >
                         <div>
                             <p class="person-role">{{ $person->position }}</p>

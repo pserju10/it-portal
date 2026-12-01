@@ -3,6 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        @PwaHead
 
         <title>Laravel</title>
 
@@ -273,5 +274,6 @@
         @if (Route::has('login'))
             <div class="h-14.5 hidden lg:block"></div>
         @endif
+        @RegisterServiceWorkerScript
     </body>
 </html>

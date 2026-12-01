@@ -6,7 +6,6 @@ use App\Models\Course;
 use App\Models\Staff;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PublicPortalTest extends TestCase
@@ -114,12 +113,12 @@ class PublicPortalTest extends TestCase
         $this->seedPortalData();
         $person = Staff::query()->where('email', 'taylor.morgan@example.test')->firstOrFail();
 
-        $this->assertTrue(Storage::disk('public')->exists($person->photo));
+        $this->assertFileExists(public_path($person->photo));
 
         $this->get(route('staff.index'))
             ->assertOk()
             ->assertSee('Portrait of Taylor Morgan')
-            ->assertSee('storage/staff/seeded/taylor-morgan.svg')
+            ->assertSee('images/staff/staff_hod.jpg')
             ->assertSee('tel:2025550101')
             ->assertSee('mailto:taylor.morgan@example.test');
     }
@@ -137,7 +136,6 @@ class PublicPortalTest extends TestCase
 
     private function seedPortalData(): void
     {
-        Storage::fake('public');
         $this->seed();
     }
 }
