@@ -1,0 +1,21 @@
+{
+    "name": "UCC IT Portal",
+    "short_name": "UCC Portal",
+    "background_color": "#ffffff",
+    "display": "standalone",
+    "description": "UCC IT Portal Progressive Web Application.",
+    "theme_color": "#003366",
+    "start_url": "/",
+    "icons": [
+        {
+            "src": "logo-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "logo.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

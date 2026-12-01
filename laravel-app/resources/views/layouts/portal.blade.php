@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @PwaHead
     <meta name="description" content="@yield('description', 'Explore courses, faculty, admissions, and department contacts at UCC.')">
     <title>@yield('title', 'IT Department | UCC')</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -20,5 +21,7 @@
 
     @include('layouts.partials.footer')
     @include('layouts.partials.email-fab')
+
+    @RegisterServiceWorkerScript
 </body>
 </html>
